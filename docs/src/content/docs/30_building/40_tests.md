@@ -259,8 +259,8 @@ library runs nothing.
   it builds only those of the selected kinds, and only what they need, like
   `cargo test --lib` etc.: the library itself (an rlib) only for the tests of
   the binaries, the integration tests and the doctests, and the binaries for
-  `CARGO_BIN_EXE_<name>` only for the integration tests. With all kinds
-  (`runTests = true`),
+  `CARGO_BIN_EXE_<name>` only for the integration tests. It also compiles the
+  integration tests in parallel. With all kinds (`runTests = true`),
   `buildTests` and the checks of crate2nixConfig, it builds all of them, so
   that they can share one test build.
 * When cross-compiling, tests are skipped if the build platform can't execute
